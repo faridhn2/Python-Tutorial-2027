@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>دستورات پایتونی (if / elif / else) - جلسه بیست و پنجم</title>
+  <title>if، elif و else - جلسه بیست و پنجم</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
@@ -355,49 +355,78 @@
         font-size: 1.05rem;
       }
     }
+  
+    .board-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 84px);
+      gap: 10px;
+      justify-content: center;
+      margin: 1.5rem auto 0.5rem;
+      direction: ltr;
+    }
+    .board-cell {
+      width: 84px;
+      height: 84px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--accent-2);
+      background: rgba(15, 23, 42, 0.85);
+      border: 2px solid rgba(56, 189, 248, 0.45);
+      border-radius: 16px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+    }
+    .formula-box {
+      font-family: 'JetBrains Mono', monospace;
+      direction: ltr;
+      text-align: center;
+      background: #020617;
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      border-radius: 16px;
+      padding: 1.2rem 1.5rem;
+      color: #7dd3fc;
+      font-size: 1.25rem;
+      margin-top: 0.7rem;
+    }
+
   </style>
 </head>
 <body>
   <div class="progress-bar" id="progressBar"></div>
   <main class="deck" id="deck">
-    
-    <section class="slide hero">
-      <div class="badge gold">فصل پنجم</div>
-      <h1>دستورات پایتونی</h1>
-      <p class="subtitle">آغاز مباحث کنترل جریان برنامه</p>
-      <div class="instructor">مدرس: <strong>فرید هاشمی نژاد</strong></div>
-    </section>
 
     <section class="slide hero">
-      <div class="badge gold">جلسه بیست و پنجم</div>
-      <h1>if / elif / else</h1>
-      <p class="subtitle">اجرای دستورات تحت شرایط خاص</p>
+      <div class="badge gold">فصل پنجم: دستورات پایتونی • جلسه بیست و پنجم</div>
+      <h1>if، elif و else</h1>
+      <p class="subtitle">کنترل جریان برنامه (Control Flow) و اجرای دستورات تحت شرایط خاص</p>
       <div class="instructor">مدرس: <strong>فرید هاشمی نژاد</strong></div>
     </section>
-
     <section class="slide">
-      
-      <h2>Control Flow</h2>
+      <h2>کنترل جریان برنامه (Control Flow)</h2>
       <ul class="points">
-        <li>اجرای دستورات تحت شرایط خاص</li>
-        <li><code>if</code> ← اگر شرط اولی صادق باشد، دستورات اجرا می‌شوند.</li>
-        <li><code>elif</code> ← در غیر این صورت اگر شرط دومی (چندمی) صادق باشد، دستورات اجرا می‌شوند.</li>
-        <li><code>else</code> ← در غیر این صورت، دستورات اجرا می‌شوند.</li>
+        <li><strong>Control Flow</strong> به معنای اجرای دستورات تحت شرایط خاص است.</li>
+        <li><code>if</code>: اگر شرط اول صادق باشد، آنگاه دستورات مربوط به آن اجرا می‌شوند.</li>
+        <li><code>elif</code>: در غیر این صورت، اگر شرط دومی (یا شرط‌های بعدی) صادق باشد، آنگاه دستورات آن اجرا می‌شوند.</li>
+        <li><code>else</code>: در غیر این صورت (اگر هیچ‌یک از شرط‌های بالا برقرار نباشد)، آنگاه دستورات این بخش اجرا می‌شوند.</li>
       </ul>
     </section>
 
     <section class="slide">
-      
-      <h2>Syntax</h2>
-      
-            <pre class="code-block"><span class="kw">if</span> some_condition:
+      <h2>ساختار دستوری (Syntax)</h2>
+      <ul class="points" style="margin-bottom:1.1rem;">
+        <li>دقت کنید که در پایتون پس از شرط‌ها علامت دو نقطه (<code>:</code>) قرار می‌گیرد و بلوک کد با تورفتگی (Indentation) مشخص می‌شود.</li>
+      </ul>
+      <pre class="code-block"><span class="kw">if</span> some_condition:
     <span class="cmt"># execute some code</span>
 <span class="kw">elif</span> some_other_condition:
     <span class="cmt"># do something different</span>
 <span class="kw">else</span>:
     <span class="cmt"># do something else</span></pre>
-            
     </section>
+
   </main>
 
   <nav class="controls" aria-label="کنترل اسلایدها">
